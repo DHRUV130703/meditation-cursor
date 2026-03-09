@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stillpoint | Meditation Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+    <main class="app">
+      <header class="hero panel">
+        <p class="kicker">Mindful Sessions</p>
+        <h1>Stillpoint</h1>
+        <p class="lead">
+          Take a guided pause with calming breath pacing, ambient tone, and a
+          daily consistency tracker.
+        </p>
+        <div class="theme-picker" role="group" aria-label="Theme Picker">
+          <button class="theme-btn is-active" data-theme="dawn">Dawn</button>
+          <button class="theme-btn" data-theme="forest">Forest</button>
+          <button class="theme-btn" data-theme="midnight">Midnight</button>
+        </div>
+      </header>
+
+      <section class="session panel">
+        <div class="session-head">
+          <h2>Session</h2>
+          <p id="sessionStatus">Ready to begin</p>
+        </div>
+
+        <div class="control-row">
+          <label for="minutes">Duration</label>
+          <select id="minutes">
+            <option value="3">3 min Reset</option>
+            <option value="5" selected>5 min Calm</option>
+            <option value="10">10 min Focus</option>
+            <option value="15">15 min Deep</option>
+          </select>
+        </div>
+
+        <div class="control-row">
+          <label for="pattern">Breath pattern</label>
+          <select id="pattern">
+            <option value="4-4-6" selected>4 / 4 / 6</option>
+            <option value="4-2-4">4 / 2 / 4</option>
+            <option value="5-0-5">5 / 0 / 5</option>
+            <option value="6-2-6">6 / 2 / 6</option>
+          </select>
+        </div>
+
+        <div class="timer-wrap">
+          <div id="orb" class="orb" aria-live="polite">
+            <span id="phase">Inhale</span>
+          </div>
+          <div class="timer">
+            <p id="timeRemaining">05:00</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="startBtn" class="primary">Start</button>
+          <button id="pauseBtn">Pause</button>
+          <button id="resetBtn">Reset</button>
+        </div>
+      </section>
+
+      <section class="insights panel">
+        <h2>Insights</h2>
+        <div class="cards">
+          <article class="card">
+            <p class="label">Current streak</p>
+            <p id="streak" class="value">0 days</p>
+          </article>
+          <article class="card">
+            <p class="label">Sessions completed</p>
+            <p id="sessionsDone" class="value">0</p>
+          </article>
+          <article class="card">
+            <p class="label">Ambient tone</p>
+            <button id="toneBtn" class="tone-btn">Enable</button>
+          </article>
+        </div>
+        <blockquote id="quote"></blockquote>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

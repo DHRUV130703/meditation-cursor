@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id             String         @id @default(uuid()) @db.Uuid
+  anonKeyHash    String         @unique @map("anon_key_hash")
+  timezone       String         @default("Asia/Kolkata")
+  createdAt      DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  lastActiveAt   DateTime       @default(now()) @map("last_active_at") @db.Timestamptz(6)
+  sessions       Session[]
+  dailyStats     DailyStat[]
+  streakSnapshot StreakSnapshot?
+
+  @@map("profiles")
+}
+
+model Session {
+  id            String   @id @default(uuid()) @db.Uuid
+  profileId     String   @map("profile_id") @db.Uuid
+  profile       Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  startedAt     DateTime @map("started_at") @db.Timestamptz(6)
+  endedAt       DateTime @map("ended_at") @db.Timestamptz(6)
+  durationSec   Int      @map("duration_sec")
+  breathPattern String   @map("breath_pattern")
+  presetName    String   @map("preset_name")
+  theme         String
+  clientEventId String?  @map("client_event_id")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@unique([profileId, clientEventId], map: "sessions_profile_event_uniq")
+  @@index([profileId, createdAt(sort: Desc)], map: "sessions_profile_created_idx")
+  @@index([profileId, startedAt], map: "sessions_profile_started_idx")
+  @@map("sessions")
+}
+
+model DailyStat {
+  profileId         String   @map("profile_id") @db.Uuid
+  profile           Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  date              DateTime @db.Date
+  sessionCount      Int      @default(0) @map("session_count")
+  totalDurationSec  Int      @default(0) @map("total_duration_sec")
+  updatedAt         DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@id([profileId, date])
+  @@map("daily_stats")
+}
+
+model StreakSnapshot {
+  profileId     String   @id @map("profile_id") @db.Uuid
+  profile       Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  currentStreak Int      @default(0) @map("current_streak")
+  bestStreak    Int      @default(0) @map("best_streak")
+  updatedAt     DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("streak_snapshots")
+}

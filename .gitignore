@@ -1,0 +1,14 @@
+.next
+node_modules
+coverage
+playwright-report
+test-results
+dist
+tmp
+
+.env
+.env.local
+.env.production
+
+prisma/migrations
+.vercel
